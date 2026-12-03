@@ -182,3 +182,10 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
 .remove-btn:hover { transform: scale(1.12); }
 @keyframes thumb-settle { from { transform: scale(1.01); } to { transform: scale(1); } }
 .detail-media > img.swap-settle { animation: thumb-settle 200ms var(--ease-premium); }
+
+/* ---- Gate 5 fix: summary lines stack at phone widths ---- */
+@media (max-width: 480px) {
+  .sum-line { flex-wrap: wrap; }
+  .sum-line span:first-child { flex: 1 1 100%; min-width: 0; }
+  .sum-line span:last-child { margin-left: auto; white-space: nowrap; }
+}
