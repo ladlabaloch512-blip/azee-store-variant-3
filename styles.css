@@ -136,3 +136,47 @@ form input[type="text"], form input[type="tel"], form input[type="number"] { wid
   .footer-in { grid-template-columns: 1fr; text-align: center; } .footer-wordmark { justify-content: center; } .footer-links { align-items: center; }
   .header-in { flex-wrap: wrap; } .main-nav { margin-left: 0; gap: 18px; flex-wrap: wrap; }
 }
+
+/* ---- Gate 4 animations (approved list) ---- */
+:root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes settle-hero { from { transform: translateY(8px); } to { transform: translateY(0); } }
+@keyframes settle-sm { from { transform: translateY(4px); } to { transform: translateY(0); } }
+@keyframes border-warm { from { border-color: var(--line); } to { border-color: var(--gold); } }
+@keyframes rule-grow { from { transform: scaleX(0.6); } to { transform: scaleX(1); } }
+@keyframes badge-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes hero-photo { from { transform: scale(1.015); } to { transform: scale(1); } }
+@keyframes confirm-settle { from { transform: translateY(8px); } to { transform: translateY(0); } }
+.btn, .btn-ghost, .btn-outline, .btn-text { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 120ms ease; }
+.btn:active, .btn-ghost:active, .btn-outline:active, .btn-text:active { transform: scale(0.98); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 1px solid var(--gold-bright); outline-offset: 2px; }
+.main-nav a { position: relative; transition: color 180ms ease; }
+.main-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--gold-bright); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-premium); }
+.main-nav a:hover { color: var(--gold-bright); }
+.main-nav a:hover::after { transform: scaleX(1); }
+.footer-links a, .breadcrumb a { transition: color 180ms ease; }
+.footer-links a:hover, .breadcrumb a:hover { color: var(--gold-bright); }
+.hero { animation: settle-hero 550ms var(--ease-premium); }
+.hero-media { animation: border-warm 700ms ease forwards; }
+.hero-media img { animation: hero-photo 900ms var(--ease-premium); }
+.page-title { animation: settle-sm 350ms var(--ease-premium); }
+.title-rule { animation: rule-grow 500ms var(--ease-premium); }
+.cart-count.pulse { animation: badge-pulse 280ms var(--ease-premium); }
+.toast { transform: translateX(-50%) translateY(24px); transition: transform 250ms var(--ease-premium); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+form input[type="text"], form input[type="tel"], form input[type="number"] { transition: border-color 180ms ease; }
+form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="number"]:focus { border-color: var(--gold-bright); }
+.confirmation.settle { animation: confirm-settle 400ms var(--ease-premium); }
+.hcard, .ccard { transition: border-color 240ms ease, transform 240ms var(--ease-premium); }
+.hcard:hover, .ccard:hover { border-color: var(--gold); transform: translateY(-2px); }
+.hcard-img { overflow: hidden; }
+.hcard-img img, .ccard > a img { transition: transform 300ms var(--ease-premium); }
+.hcard:hover .hcard-img img, .ccard:hover > a img { transform: scale(1.03); }
+.ccard > a { display: block; overflow: hidden; }
+.brand-block { transition: border-color 240ms ease; }
+.brand-block:hover { border-color: var(--gold); }
+.thumb { transition: border-color 180ms ease, transform 120ms ease; }
+.thumb:active { transform: scale(0.98); }
+.qty-ctrl button { transition: background-color 150ms ease; }
+.qty-ctrl button:hover { background: var(--panel2); }
+.remove-btn { transition: transform 150ms ease; }
+.remove-btn:hover { transform: scale(1.12); }
