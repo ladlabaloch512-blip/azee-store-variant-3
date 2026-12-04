@@ -281,3 +281,30 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
   .sum-line.sum-total > span:first-child { flex: 0 0 auto; }
   .sum-line.sum-total > span:last-child { white-space: nowrap; flex-shrink: 0; margin-left: auto; }
 }
+
+/* ---- Mobile header/footer redesign (<=480, Snow phone check) ---- */
+@media (max-width: 480px) {
+  .site-header { position: relative; }
+  .header-in { flex-wrap: wrap; gap: 8px 10px; padding: 10px 16px 8px; }
+  .header-in .logo { height: 36px; }
+  .brand-name { font-size: 19px; white-space: nowrap; }
+  .brand-name small { display: none; }
+  .main-nav { order: 3; width: 100%; margin-left: 0; gap: 22px; flex-wrap: nowrap; border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
+  .main-nav a[href="cart.html"] { position: absolute; top: 13px; right: 16px; }
+  .footer-in { grid-template-columns: 1fr 1fr; gap: 18px 24px; padding: 24px 20px 4px; text-align: left; }
+  .footer-in > div:first-child { grid-column: 1 / -1; }
+  .footer-wordmark { justify-content: flex-start; gap: 10px; }
+  .footer-wordmark img { width: 38px; }
+  .footer-wordmark .wm { font-size: 19px; letter-spacing: 3px; }
+  .footer-wordmark small { font-size: 8.5px; letter-spacing: 2px; }
+  .footer-in h4 { font-size: 12.5px; margin-bottom: 9px; }
+  .footer-links { align-items: flex-start; gap: 7px; font-size: 14px; }
+  .footer-contact { font-size: 14px; }
+  .copyright { font-size: 12px; padding: 12px 20px 16px; justify-content: flex-start; }
+}
+@media (max-width: 768px) {
+  .sticky-buy { gap: 8px; padding: 9px 12px; }
+  .sticky-buy .sticky-name { font-size: 15px; min-width: 0; }
+  .sticky-buy .price.tbc { font-size: 11px; padding: 3px 6px; }
+  .sticky-buy .btn { padding: 10px 14px; font-size: 14px; flex-shrink: 0; }
+}
