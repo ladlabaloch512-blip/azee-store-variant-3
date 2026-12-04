@@ -242,3 +242,42 @@ form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="nu
   body.has-sticky { padding-bottom: 88px; }
 }
 @media (max-width: 480px) { .sum-line { row-gap: 2px; padding: 9px 0; } }
+
+/* ---- UI/UX fix round 2 ---- */
+.price.tbc { white-space: nowrap; }
+.hero-media.hero-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+  .hero-media.hero-grid { grid-template-columns: 1fr 1fr; }
+  .hero-media.hero-grid img:last-child { grid-column: 1 / -1; }
+}
+.hero .line a { color: inherit; text-decoration: none; }
+.hero .line a:hover { color: var(--gold-bright); }
+.row-actions { flex-wrap: nowrap; width: 100%; }
+.row-actions .btn { flex: 1; text-align: center; }
+.ccard .row-actions { margin-top: 12px; }
+@media (max-width: 1024px) {
+  .cards-3 { grid-template-columns: 1fr 1fr; }
+  .cards-3 > :last-child { grid-column: 1 / -1; width: calc(50% - 14px); justify-self: center; }
+  .row-actions { flex-direction: column; }
+  .row-actions .btn { width: 100%; }
+  .cards-3 > :last-child .row-actions { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .cards-3 { grid-template-columns: 1fr; }
+  .cards-3 > :last-child { grid-column: auto; width: auto; justify-self: stretch; }
+}
+.detail-body .facts-list { margin-top: 24px; }
+.mini-view { margin-top: 10px; width: 100%; text-align: center; box-sizing: border-box; }
+.price-state { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.sticky-buy .price { margin: 0; flex-shrink: 0; }
+.sticky-buy .sticky-name { flex: 1; font-size: 16px; color: #f5edd6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 768px) {
+  .sticky-buy { display: none; }
+  .sticky-buy.show { display: flex; }
+  .sticky-buy .price.tbc { font-size: 12px; padding: 4px 8px; }
+}
+@media (max-width: 480px) {
+  .sum-line.sum-total { flex-wrap: nowrap; }
+  .sum-line.sum-total > span:first-child { flex: 0 0 auto; }
+  .sum-line.sum-total > span:last-child { white-space: nowrap; flex-shrink: 0; margin-left: auto; }
+}
